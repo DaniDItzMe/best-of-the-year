@@ -1,0 +1,76 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <th:block th:fragment="styles">
+      <link
+        th:rel="stylesheet"
+        th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}"
+      />
+    </th:block>
+  </head>
+  <body>
+    <th:block th:fragment="navbar">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Best of!</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+              <ul class="navbar-nav gap-2">
+                <li class="nav-item">
+                  <a
+                    class="btn btn-dark"
+                    aria-current="page"
+                    th:href="@{/?name=Daniele}"
+                    role="button"
+                    >Home</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="btn btn-dark"
+                    aria-current="page"
+                    th:href="@{/movies}"
+                    role="button"
+                    >Best movies</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="btn btn-dark"
+                    aria-current="page"
+                    th:href="@{/songs}"
+                    role="button"
+                    >Best songs</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </th:block>
+
+    <th:block th:fragment="list(l, basePath)">
+      <ul class="list-group list-group-flush">
+        <li th:each="elem : ${l}" class="list-group-item text-center">
+          <a th:href="@{${basePath} + '/' + ${elem.id}}">[[${elem.title}]]</a>
+        </li>
+      </ul>
+    </th:block>
+  </body>
+</html>

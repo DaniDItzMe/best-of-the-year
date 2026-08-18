@@ -1,0 +1,31 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Best Songs</title>
+    <th:block th:replace="~{/fragments/fragment :: styles}"> </th:block>
+  </head>
+  <body>
+    <th:block th:replace="~{/fragments/fragment :: navbar}"> </th:block>
+
+    <div class="container text-center my-4">
+      <h1>Best Songs!</h1>
+      <th:block
+        th:replace="~{/fragments/fragment :: list(${bestSongs}, '/songs')}"
+      >
+      </th:block>
+      <div th:if="${song}" class="my-3 d-flex gap-3 flex-column">
+        <div>
+          <h3>Titolo</h3>
+          <h5 th:text="${song.title}"></h5>
+        </div>
+        <div>
+          <h3>Id</h3>
+          <h5 th:text="${song.id}"></h5>
+        </div>
+      </div>
+      <div th:if="${song == null and bestSongs == null}">
+        <h2>Song with this id not found!</h2>
+      </div>
+    </div>
+  </body>
+</html>
